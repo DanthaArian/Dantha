@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Vibrant, colorful palette */
+    --background: 250 100% 98%;
+    --foreground: 250 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 250 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 250 30% 15%;
+
+    /* Vibrant purple-blue primary */
+    --primary: 260 85% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 250 50% 96%;
+    --secondary-foreground: 250 30% 20%;
+
+    --muted: 250 30% 94%;
+    --muted-foreground: 250 15% 50%;
+
+    --accent: 320 80% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 250 30% 90%;
+    --input: 250 30% 90%;
+    --ring: 260 85% 60%;
+
+    --radius: 1rem;
+
+    /* Gradient colors */
+    --gradient-1: 260 85% 60%;
+    --gradient-2: 320 80% 60%;
+    --gradient-3: 30 95% 60%;
+    --gradient-4: 180 70% 50%;
+
+    /* Social brand colors */
+    --whatsapp: 142 70% 45%;
+    --tiktok-1: 0 0% 0%;
+    --tiktok-2: 180 100% 50%;
+    --tiktok-3: 340 100% 60%;
+    --instagram-1: 330 80% 55%;
+    --instagram-2: 30 95% 55%;
+    --linkedin: 210 90% 50%;
+  }
+
+  .dark {
+    --background: 250 30% 6%;
+    --foreground: 250 20% 96%;
+
+    --card: 250 30% 10%;
+    --card-foreground: 250 20% 96%;
+
+    --popover: 250 30% 10%;
+    --popover-foreground: 250 20% 96%;
+
+    --primary: 260 80% 65%;
+    --primary-foreground: 250 30% 6%;
+
+    --secondary: 250 25% 15%;
+    --secondary-foreground: 250 20% 90%;
+
+    --muted: 250 25% 18%;
+    --muted-foreground: 250 15% 60%;
+
+    --accent: 320 75% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 250 25% 20%;
+    --input: 250 25% 20%;
+    --ring: 260 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-page {
+    background: 
+      radial-gradient(ellipse 100% 80% at 20% -20%, hsl(260 85% 60% / 0.15), transparent 50%),
+      radial-gradient(ellipse 80% 60% at 80% 0%, hsl(320 80% 60% / 0.12), transparent 50%),
+      radial-gradient(ellipse 60% 50% at 0% 100%, hsl(180 70% 50% / 0.1), transparent 50%),
+      radial-gradient(ellipse 70% 50% at 100% 80%, hsl(30 95% 60% / 0.08), transparent 50%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(250 100% 99%));
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(260 85% 55%), hsl(320 80% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, hsl(320 80% 55%), hsl(30 95% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer components {
+  /* Base link button */
+  .link-button {
+    @apply relative flex items-center justify-center gap-3 w-full px-6 py-4 
+           rounded-2xl font-semibold text-base
+           transition-all duration-300 ease-out
+           bg-card border border-border/60
+           shadow-sm overflow-hidden;
+    transform: translateY(0);
+  }
+
+  .link-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .link-button:hover {
+    transform: translateY(-4px);
+    border-color: transparent;
+  }
+
+  .link-button:active {
+    transform: translateY(-2px);
+  }
+
+  /* WhatsApp - Vibrant green gradient */
+  .link-button-whatsapp {
+    background: linear-gradient(135deg, hsl(142 75% 42%), hsl(152 80% 35%));
+    color: white;
+    border: none;
+    box-shadow: 
+      0 4px 24px -6px hsl(142 75% 42% / 0.5),
+      inset 0 1px 1px hsl(0 0% 100% / 0.2);
+  }
+
+  .link-button-whatsapp:hover {
+    box-shadow: 
+      0 12px 40px -8px hsl(142 75% 42% / 0.6),
+      inset 0 1px 1px hsl(0 0% 100% / 0.3);
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  /* TikTok - Black with colorful accents */
+  .link-button-tiktok {
+    background: linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 15%));
+    color: white;
+    border: none;
+    box-shadow: 
+      0 4px 24px -6px hsl(0 0% 0% / 0.4),
+      inset 0 1px 1px hsl(0 0% 100% / 0.1);
+  }
+
+  .link-button-tiktok::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsl(180 100% 50% / 0.1), hsl(340 100% 60% / 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .link-button-tiktok:hover {
+    box-shadow: 
+      0 12px 40px -8px hsl(0 0% 0% / 0.5),
+      -4px 0 20px -8px hsl(180 100% 50% / 0.4),
+      4px 0 20px -8px hsl(340 100% 60% / 0.4);
+  }
+
+  .link-button-tiktok:hover::after {
+    opacity: 1;
+  }
+
+  /* Instagram - Gradient rainbow */
+  .link-button-instagram {
+    background: linear-gradient(135deg, hsl(330 80% 50%), hsl(350 85% 55%), hsl(30 95% 55%));
+    color: white;
+    border: none;
+    box-shadow: 
+      0 4px 24px -6px hsl(340 80% 50% / 0.5),
+      inset 0 1px 1px hsl(0 0% 100% / 0.2);
+  }
+
+  .link-button-instagram:hover {
+    box-shadow: 
+      0 12px 40px -8px hsl(340 80% 50% / 0.6),
+      inset 0 1px 1px hsl(0 0% 100% / 0.3);
+  }
+
+  /* LinkedIn - Professional blue */
+  .link-button-linkedin {
+    background: linear-gradient(135deg, hsl(210 90% 50%), hsl(220 85% 45%));
+    color: white;
+    border: none;
+    box-shadow: 
+      0 4px 24px -6px hsl(210 90% 50% / 0.5),
+      inset 0 1px 1px hsl(0 0% 100% / 0.2);
+  }
+
+  .link-button-linkedin:hover {
+    box-shadow: 
+      0 12px 40px -8px hsl(210 90% 50% / 0.6),
+      inset 0 1px 1px hsl(0 0% 100% / 0.3);
+  }
+
+  /* Animations */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .glow-pulse {
+    position: relative;
+  }
+
+  /* Use a pseudo-element so glow animation doesn't override fade-in animation */
+  .glow-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: glowPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% {
+      box-shadow:
+        0 4px 24px -8px hsl(142 75% 42% / 0.35);
+    }
+    50% {
+      box-shadow:
+        0 10px 46px -10px hsl(142 75% 42% / 0.6);
+    }
+  }
+
+  /* Colorful avatar ring */
+  .avatar-ring-gradient {
+    background: linear-gradient(135deg, hsl(260 85% 60%), hsl(320 80% 60%), hsl(30 95% 60%));
+    padding: 4px;
+    border-radius: 9999px;
+    box-shadow: 
+      0 0 30px -5px hsl(260 85% 60% / 0.4),
+      0 0 30px -5px hsl(320 80% 60% / 0.3);
+  }
+
+  .avatar-inner {
+    @apply bg-card rounded-full flex items-center justify-center;
+  }
+}
