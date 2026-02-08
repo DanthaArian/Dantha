@@ -1,6 +1,8 @@
-import { Instagram, Linkedin } from "lucide-react";
+import { Instagram, Linkedin, Youtube, Mail, Globe } from "lucide-react";
 import ProfileHeader from "@/components/ProfileHeader";
 import Footer from "@/components/Footer";
+import ThemeToggle from "@/components/ThemeToggle";
+import ParticleBackground from "@/components/ParticleBackground";
 
 // WhatsApp Icon
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -17,31 +19,33 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 );
 
 const Index = () => {
-const links = {
-  whatsapp: "https://wa.me/6285609205193",
-  tiktok: "https://www.tiktok.com/@danthaarian",
-  instagram: "https://www.instagram.com/danthaarian/",
-  linkedin: "https://www.linkedin.com/in/dantha-arianvasya/",
-};
+  const links = {
+    whatsapp: "https://wa.me/6285609205193",
+    tiktok: "https://www.tiktok.com/@danthaarian",
+    instagram: "https://www.instagram.com/danthaarian/",
+    linkedin: "https://www.linkedin.com/in/dantha-arianvasya/",
+    portfolio: "https://drive.google.com/file/d/150YyWTgf3PA2n46OuPj9tXpiuXde-MUn/view?usp=sharing",
+    email: "mailto:danthabkl2020@gmail.com",
+  };
 
   return (
     <div className="min-h-screen bg-gradient-page flex flex-col relative overflow-hidden">
-      {/* Decorative background blobs */}
-      <div className="absolute top-20 -left-32 w-64 h-64 bg-primary/20 rounded-full blur-3xl" />
-      <div className="absolute top-40 -right-32 w-72 h-72 bg-accent/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-1/4 w-48 h-48 bg-[hsl(180_70%_50%/0.15)] rounded-full blur-3xl" />
+      <ParticleBackground />
+      <ThemeToggle />
       
-      {/* Main content */}
+      {/* Decorative Blobs */}
+      <div className="absolute top-20 -left-32 w-64 h-64 bg-primary/20 rounded-full blur-3xl animate-blob" />
+      <div className="absolute top-40 -right-32 w-72 h-72 bg-accent/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
+      <div className="absolute bottom-20 left-1/4 w-48 h-48 bg-[hsl(180_70%_50%/0.15)] rounded-full blur-3xl animate-blob animation-delay-4000" />
+      
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative z-10">
         <div className="w-full max-w-sm">
-          {/* Profile Header */}
           <ProfileHeader
             name="M Dantha Arianvasya"
-            subtitle="Public speaker | Creatorpreneur"
-            bio="Lifelong learner, faithful in small things"
+            subtitle="Public Speaker | Creatorpreneur"
+            bio="Lifelong learner, faithful in small things 👨‍💻"
           />
 
-          {/* Links Section */}
           <nav className="flex flex-col gap-4">
             {/* WhatsApp */}
             <a
@@ -52,7 +56,19 @@ const links = {
               style={{ animationDelay: "100ms" }}
             >
               <WhatsAppIcon className="w-6 h-6" />
-              <span>Collaboration </span>
+              <span>Collaboration</span>
+            </a>
+
+            {/* Portfolio */}
+            <a
+              href={links.portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-button link-button-portfolio animate-fade-in-up"
+              style={{ animationDelay: "200ms" }}
+            >
+              <Globe className="w-5 h-5" />
+              <span>Creative Portfolio</span>
             </a>
 
             {/* TikTok */}
@@ -61,7 +77,7 @@ const links = {
               target="_blank"
               rel="noopener noreferrer"
               className="link-button link-button-tiktok animate-fade-in-up"
-              style={{ animationDelay: "200ms" }}
+              style={{ animationDelay: "300ms" }}
             >
               <TikTokIcon className="w-5 h-5" />
               <span>Dantha on TikTok</span>
@@ -73,7 +89,7 @@ const links = {
               target="_blank"
               rel="noopener noreferrer"
               className="link-button link-button-instagram animate-fade-in-up"
-              style={{ animationDelay: "300ms" }}
+              style={{ animationDelay: "400ms" }}
             >
               <Instagram className="w-5 h-5" />
               <span>Dantha on Instagram</span>
@@ -85,14 +101,23 @@ const links = {
               target="_blank"
               rel="noopener noreferrer"
               className="link-button link-button-linkedin animate-fade-in-up"
-              style={{ animationDelay: "400ms" }}
+              style={{ animationDelay: "500ms" }}
             >
               <Linkedin className="w-5 h-5" />
               <span>Dantha on LinkedIn</span>
             </a>
+
+            {/* Email */}
+            <a
+              href={links.email}
+              className="link-button link-button-email animate-fade-in-up"
+              style={{ animationDelay: "600ms" }}
+            >
+              <Mail className="w-5 h-5" />
+              <span>Email Me</span>
+            </a>
           </nav>
 
-          {/* Footer */}
           <Footer />
         </div>
       </main>
