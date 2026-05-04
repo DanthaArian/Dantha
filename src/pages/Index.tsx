@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Youtube, Mail, Globe } from "lucide-react";
+import { Instagram, Linkedin, Mail, Globe, Share2 } from "lucide-react";
 import ProfileHeader from "@/components/ProfileHeader";
 import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -25,8 +25,68 @@ const Index = () => {
     instagram: "https://www.instagram.com/danthaarian/",
     linkedin: "https://www.linkedin.com/in/dantha-arianvasya/",
     portfolio: "https://drive.google.com/file/d/150YyWTgf3PA2n46OuPj9tXpiuXde-MUn/view?usp=sharing",
+    sharing: "https://drive.google.com/drive/folders/1UrTadekoKxkbdsoM6iaJT6R7g14BLqQL?usp=drive_link",
     email: "mailto:danthabkl2020@gmail.com",
   };
+
+  const linkItems = [
+    {
+      title: "Collaboration",
+      url: links.whatsapp,
+      icon: <WhatsAppIcon className="w-5 h-5 text-white" />,
+      image: "https://img.icons8.com/color/144/whatsapp.png",
+      gradient: "linear-gradient(135deg, #25D366 0%, #128C7E 100%)",
+      delay: "100ms",
+    },
+    {
+      title: "Creative Portfolio",
+      url: links.portfolio,
+      icon: <Globe className="w-5 h-5 text-white" />,
+      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&h=120&q=80",
+      gradient: "linear-gradient(135deg, #0070F3 0%, #00DFD8 100%)",
+      delay: "200ms",
+    },
+    {
+      title: "Dantha berbagi",
+      url: links.sharing,
+      icon: <Share2 className="w-5 h-5 text-white" />,
+      image: "https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=120&h=120&q=80",
+      gradient: "linear-gradient(135deg, #FF0080 0%, #7928CA 50%, #0070F3 100%)",
+      delay: "300ms",
+    },
+    {
+      title: "Dantha on TikTok",
+      url: links.tiktok,
+      icon: <TikTokIcon className="w-5 h-5 text-white" />,
+      image: "https://img.icons8.com/color/144/tiktok--v1.png",
+      gradient: "linear-gradient(135deg, #000000 0%, #444444 100%)",
+      delay: "400ms",
+    },
+    {
+      title: "Dantha on Instagram",
+      url: links.instagram,
+      icon: <Instagram className="w-5 h-5 text-white" />,
+      image: "https://img.icons8.com/color/144/instagram-new.png",
+      gradient: "linear-gradient(135deg, #833AB4 0%, #FD1D1D 50%, #FCB045 100%)",
+      delay: "500ms",
+    },
+    {
+      title: "Dantha on LinkedIn",
+      url: links.linkedin,
+      icon: <Linkedin className="w-5 h-5 text-white" />,
+      image: "https://img.icons8.com/color/144/linkedin.png",
+      gradient: "linear-gradient(135deg, #0077B5 0%, #00A0DC 100%)",
+      delay: "600ms",
+    },
+    {
+      title: "Email Me",
+      url: links.email,
+      icon: <Mail className="w-5 h-5 text-white" />,
+      image: "https://img.icons8.com/color/144/gmail-new.png",
+      gradient: "linear-gradient(135deg, #EA4335 0%, #C5221F 100%)",
+      delay: "700ms",
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-page flex flex-col relative overflow-hidden">
@@ -34,88 +94,50 @@ const Index = () => {
       <ThemeToggle />
       
       {/* Decorative Blobs */}
-      <div className="absolute top-20 -left-32 w-64 h-64 bg-primary/20 rounded-full blur-3xl animate-blob" />
-      <div className="absolute top-40 -right-32 w-72 h-72 bg-accent/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
-      <div className="absolute bottom-20 left-1/4 w-48 h-48 bg-[hsl(180_70%_50%/0.15)] rounded-full blur-3xl animate-blob animation-delay-4000" />
+      <div className="absolute top-10 md:top-20 -left-32 w-64 md:w-96 h-64 md:h-96 bg-primary/20 rounded-full blur-3xl animate-blob" />
+      <div className="absolute top-40 -right-32 w-72 md:w-[500px] h-72 md:h-[500px] bg-accent/20 rounded-full blur-3xl animate-blob animation-delay-2000" />
+      <div className="absolute bottom-20 left-1/4 w-48 md:w-80 h-48 md:h-80 bg-[hsl(180_70%_50%/0.15)] rounded-full blur-3xl animate-blob animation-delay-4000" />
       
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative z-10">
-        <div className="w-full max-w-sm">
+      <main className="flex-1 flex flex-col items-center justify-center px-6 py-12 md:py-20 relative z-10">
+        <div className="w-full max-w-sm md:max-w-2xl">
           <ProfileHeader
             name="M Dantha Arianvasya"
             subtitle="Public Speaker | Creatorpreneur"
             bio="Lifelong learner, faithful in small things 👨‍💻"
           />
 
-          <nav className="flex flex-col gap-4">
-            {/* WhatsApp */}
-            <a
-              href={links.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-button link-button-whatsapp glow-pulse animate-fade-in-up"
-              style={{ animationDelay: "100ms" }}
-            >
-              <WhatsAppIcon className="w-6 h-6" />
-              <span>Collaboration</span>
-            </a>
+          <nav className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {linkItems.map((item, index) => (
+              <a
+                key={index}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`relative group overflow-hidden flex items-center p-4 rounded-2xl border border-white/20 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl active:scale-95 animate-fade-in-up ${
+                  item.title === "Dantha berbagi" ? "md:col-span-2" : ""
+                }`}
+                style={{ 
+                  animationDelay: item.delay,
+                  background: item.gradient,
+                }}
+              >
+                {/* Image Thumbnail */}
+                <div className="relative w-10 h-10 shrink-0 rounded-lg overflow-hidden mr-4 bg-white/20 p-1.5 backdrop-blur-sm">
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                </div>
 
-            {/* Portfolio */}
-            <a
-              href={links.portfolio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-button link-button-portfolio animate-fade-in-up"
-              style={{ animationDelay: "200ms" }}
-            >
-              <Globe className="w-5 h-5" />
-              <span>Creative Portfolio</span>
-            </a>
+                <div className="flex flex-col flex-1 text-left">
+                  <span className="text-[16px] font-bold tracking-tight leading-tight text-white">
+                    {item.title}
+                  </span>
+                </div>
 
-            {/* TikTok */}
-            <a
-              href={links.tiktok}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-button link-button-tiktok animate-fade-in-up"
-              style={{ animationDelay: "300ms" }}
-            >
-              <TikTokIcon className="w-5 h-5" />
-              <span>Dantha on TikTok</span>
-            </a>
-
-            {/* Instagram */}
-            <a
-              href={links.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-button link-button-instagram animate-fade-in-up"
-              style={{ animationDelay: "400ms" }}
-            >
-              <Instagram className="w-5 h-5" />
-              <span>Dantha on Instagram</span>
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href={links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-button link-button-linkedin animate-fade-in-up"
-              style={{ animationDelay: "500ms" }}
-            >
-              <Linkedin className="w-5 h-5" />
-              <span>Dantha on LinkedIn</span>
-            </a>
-
-            {/* Email */}
-            <a
-              href={links.email}
-              className="link-button link-button-email animate-fade-in-up"
-              style={{ animationDelay: "600ms" }}
-            >
-              <Mail className="w-5 h-5" />
-              <span>Email Me</span>
-            </a>
+                {/* Icon indicator */}
+                <div className="mr-1 p-2 rounded-full bg-white/20 group-hover:scale-110 transition-transform">
+                  {item.icon}
+                </div>
+              </a>
+            ))}
           </nav>
 
           <Footer />

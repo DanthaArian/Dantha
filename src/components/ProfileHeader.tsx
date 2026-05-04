@@ -12,7 +12,7 @@ const ProfileHeader = ({ name, subtitle, bio }: ProfileHeaderProps) => {
       {/* Colorful avatar with gradient ring */}
       <div className="relative mb-8 animate-float">
         <div className="avatar-ring-gradient">
-          <div className="w-28 h-28 avatar-inner overflow-hidden">
+          <div className="w-28 h-28 md:w-32 md:h-32 avatar-inner overflow-hidden">
   <img 
     src="/3.png" 
     alt={name} 
@@ -25,7 +25,7 @@ const ProfileHeader = ({ name, subtitle, bio }: ProfileHeaderProps) => {
       </div>
       
       {/* Name with gradient */}
-      <h1 className="text-3xl font-extrabold tracking-tight text-gradient mb-2">
+      <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gradient mb-2">
         {name}
       </h1>
       
